@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Report Analyzer</title>
+    <!-- Tailwind CSS for Modern Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-2xl max-w-lg w-full border border-white/20 transition-all duration-300 hover:shadow-emerald-100">
+        
+        <!-- App Header (Premium Look) -->
+        <div class="text-center mb-8">
+            <div class="inline-flex p-3 bg-emerald-100 text-emerald-600 rounded-2xl mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800">AI Report Analyzer</h1>
+            <p class="text-sm text-gray-500 mt-1">Upload your medical report and let our smart AI decode it for you.</p>
+        </div>
+
+        <!-- Drag & Drop / Upload Area -->
+        <div class="border-2 border-dashed border-emerald-300 rounded-2xl p-6 text-center bg-emerald-50/50 hover:bg-emerald-50 transition-colors cursor-pointer group">
+            <input type="file" id="fileInput" class="hidden" accept=".pdf,.png,.jpg,.jpeg">
+            <label for="fileInput" class="cursor-pointer">
+                <svg class="w-12 h-12 text-emerald-400 mx-auto mb-3 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+                <span class="text-sm font-semibold text-emerald-600">Choose a file</span>
+                <span class="text-xs text-gray-400 block mt-1">Supports PDF, PNG, JPG</span>
+            </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="w-full mt-6 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-emerald-200 transition-all hover:-translate-y-0.5 active:translate-y-0">
+            Analyze Report
+        </button>
+
+        <!-- Loading State (Hidden by default) -->
+        <div class="hidden mt-6 text-center" id="loading">
+            <div class="animate-spin inline-block w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full" role="status"></div>
+            <p class="text-xs text-gray-500 mt-2">AI is reading your report...</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
